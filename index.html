@@ -49,6 +49,14 @@ th{background:#102018;color:var(--mute);font-weight:600;position:sticky;top:0}
 tr.day td{background:#0f1b15;color:var(--gold);font-weight:800}
 td.r-Win{color:var(--green);font-weight:800} td.r-Loss{color:var(--mute)} td.r-Scratched{color:#c9a96b}
 .more{margin-top:12px;text-align:center}
+.pbar{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.plab b{display:block} .plab small{color:var(--mute)}
+.ptrack{background:#0b1410;border-radius:999px;height:18px;overflow:hidden}
+.pfill{height:100%;border-radius:999px}
+.pbar.fav .pfill{background:#5d6b61} .pbar.fav .pamt{color:var(--mute)}
+.pbar.ours{border-color:var(--gold)} .pbar.ours .pfill{background:linear-gradient(90deg,#c9971c,var(--gold))} .pbar.ours .pamt{color:var(--gold)}
+.pamt{font:28px Anton,Impact,sans-serif;text-align:right}
+@media (max-width:520px){.pbar{grid-template-columns:1fr 80px} .ptrack{grid-column:1/3;grid-row:2}}
 .how ol{padding-left:20px;margin:0} .how li{margin:6px 0}
 footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 footer p{margin:6px 0}
@@ -63,15 +71,23 @@ footer p{margin:6px 0}
   <div class="hero">
    <div class="pill">AI PICKS BY CLAUDE</div>
    <h1>Can an AI crack<br><em>longshot horse racing?</em></h1>
-   <p>Claude, an AI, tested 98,256 formulas on 4,901 races and growing to build a longshot formula, and it keeps testing as the Vault grows. Picks go up every morning and never change. Every result goes up every night, win or lose. Once a month, on Formula Day, the AI decides: keep the formula, or change it.</p>
+   <p>Claude, an AI, tested 98,256 formulas on 4,949 races and growing to build a longshot formula, and it keeps testing as the Vault grows. Picks go up every morning and never change. Every result goes up every night, win or lose. Once a month, on Formula Day, the AI decides: keep the formula, or change it.</p>
   </div>
  </div>
 </header>
 <main class="wrap">
+ <section class="avgwin">
+  <h2>Not little favorite winners</h2>
+  <p class="sub">What a winner pays back on a $2 win bet.</p>
+  <div class="pbar fav"><div class="plab"><b>Big favorite at 1&#8209;2</b><small>a short price</small></div><div class="ptrack"><div class="pfill" style="width:23%"></div></div><div class="pamt">$3.00</div></div>
+  <div class="pbar fav"><div class="plab"><b>Favorite at 6&#8209;5</b><small>a short price</small></div><div class="ptrack"><div class="pfill" style="width:33%"></div></div><div class="pamt">$4.40</div></div>
+  <div class="pbar ours"><div class="plab"><b>Our average winner</b><small>56 winners since October 22, 2026</small></div><div class="ptrack"><div class="pfill" style="width:100%"></div></div><div class="pamt">$13.18</div></div>
+  <div class="month"><b>30 of our 56 winners paid $10 or more.</b> V4 so far: 1 winner, averaging $8.00. Longshots win less often than favorites &mdash; that&rsquo;s the trade: fewer winners, bigger payouts. Every pick and every result is below, win or lose.</div>
+ </section>
  <section>
   <h2>Latest video</h2>
   <p class="sub">Today's picks with post times and reasons are in the morning video. Results Shorts go up every night.</p>
-  <div class="video"><iframe src="https://www.youtube.com/embed/L2WvmWV3y_o" title="Win Bet Racing latest video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="video"><iframe src="https://www.youtube.com/embed/9mLL--4a5X0" title="Win Bet Racing latest video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
  </section>
  <section>
   <h2>Power Payout V4 <span class="pill" style="vertical-align:middle">NEW</span></h2>
@@ -111,7 +127,7 @@ footer p{margin:6px 0}
  <section class="how">
   <h2>How it works</h2>
   <ol>
-   <li>Claude, an AI, tested 98,256 formulas on 4,901 races and growing to find one that spots overlooked longshots.</li>
+   <li>Claude, an AI, tested 98,256 formulas on 4,949 races and growing to find one that spots overlooked longshots.</li>
    <li>Each morning the formula runs on that day's cards. Every pick is 4/1 or higher by the formula's own odds line.</li>
    <li>The picks are posted on YouTube before the first race and never changed.</li>
    <li>Every result is posted that night, win or lose, and added to the record above.</li>
