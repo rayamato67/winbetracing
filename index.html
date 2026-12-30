@@ -63,6 +63,12 @@ td.r-Win{color:var(--green);font-weight:800} td.r-Loss{color:var(--mute)} td.r-S
 footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 footer p{margin:6px 0}
 @media (max-width:520px){.top .btn{padding:8px 12px;font-size:14px}}
+.vg .nums{display:flex;gap:14px 44px;flex-wrap:wrap;margin:4px 0 14px}.vg .nums div{color:var(--mute);font-size:15px}.vg .nums strong{display:block;font:44px/1.05 Anton,Impact,sans-serif;color:#f5f1e8}.vg .nums .now strong{color:var(--gold)}
+.vg .plot{position:relative;height:190px;border-bottom:1px solid var(--line);touch-action:pan-y}.vg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.vg em{position:absolute;left:0;right:0;border-top:1px solid var(--line);font:12px Inter,sans-serif;color:var(--mute);padding-top:3px}
+.vg i{position:absolute;width:10px;height:10px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);border:2px solid #0b1410}.vg u{position:absolute;top:0;bottom:0;width:1px;background:var(--mute);display:none}
+.vg .tip{position:absolute;top:6px;display:none;background:#14281d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.vg .tk{position:relative;height:42px;margin-top:8px;font-size:13px;font-weight:800}.vg .tk span{position:absolute;white-space:nowrap;line-height:1.35;text-align:center;transform:translateX(-50%)}.vg .tk b{display:block;font-weight:400;font-size:12px;color:var(--mute)}.vg .tk span:first-child{transform:none;text-align:left}.vg .tk span:last-child{transform:translateX(-100%);text-align:right}
+@media (max-width:520px){.vg .nums{gap:10px 26px}.vg .nums strong{font-size:34px}.vg .plot{height:150px}.vg .tk{font-size:12px}.vg .tk b{font-size:11px}.vg .tk span:last-child b{display:none}}
 </style>
 </head>
 <body>
@@ -81,6 +87,22 @@ footer p{margin:6px 0}
  <section>
   <div class="lv"><h2>Latest video</h2><p class="sub">Today's picks with post times and reasons are in the morning video. Results Shorts go up every night.</p></div>
   <div class="video"><iframe src="https://www.youtube.com/embed/ncPaNPm7B1U" title="Win Bet Racing latest video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+ </section>
+ <section class="vg">
+  <div class="lv"><h2>Watch the Vault grow</h2><p class="sub">It started with 1 race. The more races it holds, the more Claude, an AI, can test.</p></div>
+  <div class="nums"><div><strong>1</strong>race on Oct 2</div><div class="now"><strong>5,592</strong>races today</div><div><strong>+23</strong>added last night</div></div>
+  <div class="plot" role="img" aria-label="Chart of the races in the Vault, climbing from 1 to 5,592"></div><div class="tk"></div>
+  <script>(()=>{
+const D=[[23,1518],[24,1589],[25,1629],[26,1670],[28,1832],[29,1920],[30,1992],[31,2049],[32,2089],[33,2129],[34,2183],[35,2248],[36,2318],[37,2388],[38,2531],[39,2572],[40,2615],[41,2689],[42,2758],[43,2836],[44,2913],[45,2975],[46,3000],[47,3031],[48,3108],[49,3189],[50,3284],[51,3388],[52,3455],[53,3490],[54,3531],[55,3602],[56,3645],[57,3764],[58,3882],[59,3942],[60,3950],[61,3968],[62,4033],[63,4114],[64,4221],[65,4331],[66,4401],[67,4426],[68,4451],[69,4516],[70,4582],[71,4689],[72,4806],[73,4885],[74,4894],[75,4901],[76,4949],[77,5016],[78,5112],[79,5213],[80,5276],[81,5301],[82,5334],[83,5376],[85,5393],[86,5478],[87,5546],[88,5569],[89,5592]];
+const M=[['V1',20],['V2',30],['V3',60],['V4',75]],p=document.querySelector('.vg .plot'),k=document.querySelector('.vg .tk'),L=D[D.length-1],T=L[1]*1.06,X=d=>d/L[0]*100,Y=n=>100-n/T*100,F=d=>new Date(2026,9,2+d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const A=d=>{let a=[0,1];for(const b of D){if(b[0]>=d)return a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0]);a=b}return L[1]},P=D.map(q=>X(q[0])+','+Y(q[1])).join(' '),S='0,'+Y(1)+' ',G=' fill="none" stroke="#f2c230" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
+let h='';for(let g=2000;g<T;g+=T>12000?5000:2000)h+='<em style="top:'+Y(g)+'%">'+g.toLocaleString('en-US')+'</em>';
+p.innerHTML=h+'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="'+S+P+' 100,100 0,100" fill="#f2c230" opacity=".13"/><polyline stroke-dasharray="6 5" points="'+S+P.split(' ')[0]+'"'+G+'<polyline points="'+P+'"'+G+'</svg>'+M.map(m=>'<i style="left:'+X(m[1])+'%;top:'+Y(A(m[1]))+'%"></i>').join('')+'<u></u><div class="tip"></div>';
+k.innerHTML=[['Race 1',0],...M,['Today',L[0]]].map(m=>'<span style="left:'+X(m[1])+'%">'+m[0]+'<b>'+F(m[1])+'</b></span>').join('');
+const u=p.querySelector('u'),t=p.querySelector('.tip');
+p.onpointermove=e=>{const b=p.getBoundingClientRect(),d=(e.clientX-b.left)/b.width*L[0];let r=D[0];for(const q of D)if(Math.abs(q[0]-d)<Math.abs(r[0]-d))r=q;const x=X(r[0]);u.style.left=x+'%';t.textContent=F(r[0])+': '+r[1].toLocaleString('en-US')+' races';u.style.display=t.style.display='block';t.style.left=x>50?'auto':'calc('+x+'% + 10px)';t.style.right=x>50?'calc('+(100-x)+'% + 10px)':'auto'};
+p.onpointerleave=()=>{u.style.display=t.style.display='none'};
+})()</script>
  </section>
  <section class="avgwin">
   <h2>Not little favorite winners</h2>
